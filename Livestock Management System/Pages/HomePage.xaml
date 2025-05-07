@@ -3,8 +3,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.HomePage"
              xmlns:local="clr-namespace:Livestock_Management_System"
+             Title=""
              x:DataType="local:MainViewModel">
-    <Grid RowDefinitions="80, *, 50">
+    <Grid RowDefinitions="60, *, 50">
         <HorizontalStackLayout HorizontalOptions="Center">
             <Label FontSize="Header" TextColor="SkyBlue" Text="Livestock Managment System"/>
         </HorizontalStackLayout>

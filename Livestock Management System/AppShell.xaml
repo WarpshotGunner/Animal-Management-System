@@ -6,7 +6,7 @@
     xmlns:local="clr-namespace:Livestock_Management_System"
     xmlns:pages="clr-namespace:Livestock_Management_System.Pages"
     Shell.FlyoutBehavior="Disabled"
-    Title="Livestock_Management_System">
+    Title="Livestock Management System">
 
     <ShellContent
         Title="Home"
