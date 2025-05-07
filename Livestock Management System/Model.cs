@@ -5,7 +5,7 @@ public class Animal
     public int Id { get; set; }
     public double Cost { get; set; }
     public double Weight { get; set; }
-    public string Colour { get; set; }
+    public string? Colour { get; set; }
 }
 [Table("Cow")]
 public class Cow : Animal

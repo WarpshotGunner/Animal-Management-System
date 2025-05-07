@@ -10,7 +10,6 @@
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate pages:HomePage}"
-        Route="MainPage" />
+        ContentTemplate="{DataTemplate pages:HomePage}"/>
 
 </Shell>

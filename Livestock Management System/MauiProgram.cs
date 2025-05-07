@@ -13,7 +13,9 @@ public static class MauiProgram
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
 				fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-			});
+			})
+            .RegisterViewModels()
+            .RegisterViews();
 
 #if DEBUG
 		builder.Logging.AddDebug();
@@ -21,4 +23,14 @@ public static class MauiProgram
 
 		return builder.Build();
 	}
+    public static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
+    {
+        builder.Services.AddSingleton<MainViewModel>();
+        return builder;
+    }
+    public static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
+    {
+        builder.Services.AddTransient<HomePage>();
+        return builder;
+    }
 }

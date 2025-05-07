@@ -5,7 +5,7 @@ public class Database
     private readonly SQLiteConnection _connection;
     public Database()
     {
-        var dbName = "FarmDataOrignal.db";
+        var dbName = "FarmData.db";
         var dbPath = Path.Combine(Current.AppDataDirectory, dbName);
         if (!File.Exists(dbPath))
         {
@@ -20,7 +20,7 @@ public class Database
 
     public List<Animal> ReadItems()
     {
-        var animals = new List<Animal>;
+        var animals = new List<Animal>();
         var lst1 = _connection.Table<Cow>().ToList();
         animals.AddRange(lst1);
         var lst2 = _connection.Table<Sheep>().ToList();
