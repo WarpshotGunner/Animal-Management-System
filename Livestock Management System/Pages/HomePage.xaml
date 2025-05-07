@@ -13,12 +13,12 @@
             <CollectionView ItemsSource="{Binding Animals}" ItemsUpdatingScrollMode="KeepLastItemInView" SelectionMode="Single">
                 <CollectionView.Header>
                     <Grid BackgroundColor="LightBlue" ColumnDefinitions="*,*,*,*,*,*" Padding="10,0,0,0">
-                        <Label Grid.Column="0" Text="ID"/>
-                        <Label Grid.Column="1" Text="Cost"/>
-                        <Label Grid.Column="2" Text="Weight"/>
-                        <Label Grid.Column="3" Text="Colour"/>
-                        <Label Grid.Column="4" Text="Milk"/>
-                        <Label Grid.Column="5" Text="Wool"/>
+                        <Label Grid.Column="0" TextColor="Black" Text="ID"/>
+                        <Label Grid.Column="1" TextColor="Black" Text="Cost"/>
+                        <Label Grid.Column="2" TextColor="Black" Text="Weight"/>
+                        <Label Grid.Column="3" TextColor="Black" Text="Colour"/>
+                        <Label Grid.Column="4" TextColor="Black" Text="Milk"/>
+                        <Label Grid.Column="5" TextColor="Black" Text="Wool"/>
                     </Grid>
                 </CollectionView.Header>
                 <CollectionView.ItemTemplate>
