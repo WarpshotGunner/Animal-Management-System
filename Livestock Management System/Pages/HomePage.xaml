@@ -38,7 +38,7 @@
             </CollectionView>
         </Border>
         <Grid ColumnDefinitions="*,*,*" Grid.Row="2">
-            <Button Grid.Column="0" Text="Query" Margin="40,0,40,0"/>
+            <Button Grid.Column="0" Text="Query" Margin="40,0,40,0" Clicked="QueryOnClick"/>
             <Button Grid.Column="1" Text="Insert/Update/Delete" Margin="40,0,40,0"/>
             <Button Grid.Column="2" Text="Stats" Margin="40,0,40,0"/>
         </Grid>

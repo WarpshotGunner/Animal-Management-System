@@ -9,4 +9,9 @@ public partial class HomePage : ContentPage
         BindingContext = vm;
         this.vm = vm;
     }
+
+	private async void QueryOnClick(object sender, EventArgs e)
+	{
+        await Shell.Current.GoToAsync("///QueryPage");
+    }
 }
