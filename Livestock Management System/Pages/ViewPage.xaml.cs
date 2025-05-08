@@ -12,6 +12,8 @@ public partial class ViewPage : ContentPage
 
     private async void OnBackButtonClicked(object sender, EventArgs e)
     {
+        await this.FadeTo(0, 200);
         await Shell.Current.GoToAsync("///HomePage");
     }
+    
 }

@@ -15,7 +15,11 @@
                 Clicked="OnBackButtonClicked"
                 BackgroundColor="Transparent"
                 TextColor="white"/>
-            <Label Grid.Column="1" HorizontalOptions="Center" FontSize="Header" TextColor="SkyBlue" Text="View Livestock"/>
+            <Label Grid.Column="1" FontSize="50" TextColor="#21454C" Text="View Window" FontAttributes="Bold"  FontFamily="Comic Sans MS" HorizontalOptions="Center"  VerticalOptions="End"
+                TranslationX="2"
+                TranslationY="2"/>
+            <Label Grid.Column="1" FontSize="50" TextColor="SkyBlue" Text="View Window" FontAttributes="Bold"  FontFamily="Comic Sans MS" HorizontalOptions="Center"  VerticalOptions="End"/>
+
         </Grid>
         <Border Grid.Row="1" Margin="40, 40" StrokeShape="RoundRectangle 10">
             <CollectionView ItemsSource="{Binding Animals}" ItemsUpdatingScrollMode="KeepLastItemInView" SelectionMode="Single">

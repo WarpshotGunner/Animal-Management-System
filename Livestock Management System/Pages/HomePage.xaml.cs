@@ -12,11 +12,16 @@ public partial class HomePage : ContentPage
 
     private async void ViewOnClick(object sender, EventArgs e)
     {
+        await this.FadeTo(0, 200);
         await Shell.Current.GoToAsync("///ViewPage");
+       
     }
 
     private async void QueryOnClick(object sender, EventArgs e)
-	{
-        await Shell.Current.GoToAsync("///QueryPage"); 
+    {
+        await this.FadeTo(0, 200);
+        await Shell.Current.GoToAsync("///QueryPage");
+
     }
+   
 }
