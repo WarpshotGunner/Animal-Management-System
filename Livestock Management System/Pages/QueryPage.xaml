@@ -2,53 +2,52 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.QueryPage"
-             Title="QueryPage">
-    <VerticalStackLayout Padding="20" BackgroundColor="#1E1E1E" Spacing="20">
-
-        <Label Text="Query Livestock System"
-                   FontSize="32"
+             Title="">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="Query Livestock Data"
+                   FontSize="24"
                    HorizontalOptions="Center"
-                   TextColor="#ADD8E6"
                    FontAttributes="Bold"/>
-
-        <Picker x:Name="TypePicker"
-                    Title="Select Livestock Type"
-                    BackgroundColor="White"
-                    TextColor="Black">
-            <Picker.ItemsSource>
-                <x:Array Type="{x:Type x:String}">
-                    <x:String>All</x:String>
-                    <x:String>Cow</x:String>
-                    <x:String>Sheep</x:String>
-                </x:Array>
-            </Picker.ItemsSource>
-        </Picker>
-
-        <Picker x:Name="ColorPicker"
-                    Title="Select Colour"
-                    BackgroundColor="White"
-                    TextColor="Black">
-            <Picker.ItemsSource>
-                <x:Array Type="{x:Type x:String}">
-                    <x:String>All</x:String>
-                    <x:String>Black</x:String>
-                    <x:String>Red</x:String>
-                    <x:String>White</x:String>
-                </x:Array>
-            </Picker.ItemsSource>
-        </Picker>
-
-        <Button Text="Run Query"
-                    BackgroundColor="#D0B0FF"
-                    TextColor="Black"
-                  />
-
-        <ScrollView>
-            <Label x:Name="ResultLabel"
-                       TextColor="White"
-                       FontSize="16"
-                       Padding="10"/>
-        </ScrollView>
-
-    </VerticalStackLayout>
+            <Label Text="Select Livestock Type"/>
+            <Picker x:Name="livestockPicker">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>All</x:String>
+                        <x:String>Cow</x:String>
+                        <x:String>Sheep</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+            <Label Text="Select Colour"/>
+            <Picker x:Name="colorPicker">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>All</x:String>
+                        <x:String>Black</x:String>
+                        <x:String>Red</x:String>
+                        <x:String>White</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+                <Picker.SelectedIndex>0</Picker.SelectedIndex>
+            </Picker>
+            <Button Text="Run Query"
+                    Clicked="OnRunQueryClicked"
+                    BackgroundColor="#0077cc"
+                    TextColor="White"
+                    CornerRadius="10"/>
+            <Button Text="Clear"
+         Clicked="OnClearClicked"
+         BackgroundColor="#0077cc"
+         TextColor="White"
+         CornerRadius="10"/>
+            <Label x:Name="resultLabel"
+                   Text=""
+                   TextColor="Grey"
+                   FontSize="16"
+                   Margin="0,20,0,0"
+                   LineBreakMode="WordWrap"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
