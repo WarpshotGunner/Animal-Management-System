@@ -7,46 +7,46 @@
 
     <Grid>
         
-        <Image Source="backgraound.jpg"
+        <Image Source="background.jpg"
                Aspect="AspectFill"
                Opacity="0.5"
                />
        
         <Grid>
           
-            <Button Text="←"
-                    FontSize="30"
-                    HorizontalOptions="Start"
-                    VerticalOptions="Start"
-                    Clicked="OnBackButtonClicked"
-                    BackgroundColor="Transparent"
-                    TextColor="white"
-                    />
-
-           
             <ScrollView Margin="0,0,0,0">
-               
-                <VerticalStackLayout Padding="20" Spacing="15">
 
-                   
-                    <Grid>
-                        <Label Text="Query Livestock Data"
-                               FontSize="50"
-                               TextColor="#21454C"
-                               FontAttributes="Bold"
-                               FontFamily="Comic Sans MS"
-                               HorizontalOptions="Center"
-                               VerticalOptions="End"
-                               TranslationX="2"
-                               TranslationY="2"/>
-                        <Label Text="Query Livestock Data"
-                               FontSize="50"
-                               TextColor="SkyBlue"
-                               FontAttributes="Bold"
-                               FontFamily="Comic Sans MS"
-                               HorizontalOptions="Center"
-                               VerticalOptions="End"/>
-                    </Grid>
+                <VerticalStackLayout Padding="20" Spacing="15">
+                    <Grid ColumnDefinitions="50,*">
+                        <Button  
+                        Text="←"
+                        FontSize="30"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Clicked="OnBackButtonClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="white"/>
+                        <Label 
+                        Grid.Column="1" 
+                        FontSize="50" 
+                        TextColor="#21454C" 
+                        Text="Query Livestock Data" 
+                        FontAttributes="Bold"  
+                        FontFamily="Comic Sans MS"
+                        HorizontalOptions="Center"  
+                        VerticalOptions="End"
+                        TranslationX="2"
+                        TranslationY="2"/>
+                        <Label 
+                        Grid.Column="1" 
+                        FontSize="50" 
+                        TextColor="SkyBlue" 
+                        Text="Query Livestock Data" 
+                        FontAttributes="Bold"  
+                        FontFamily="Comic Sans MS" 
+                        HorizontalOptions="Center"  
+                        VerticalOptions="End"/>
+                        </Grid>
 
                     <Label Text="Select Livestock Type" TextColor="White" FontSize="18"/>
                     <Picker x:Name="livestockPicker" Title="Choose Livestock">

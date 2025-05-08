@@ -2,11 +2,11 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.StatisticsPage"
-             Title="Statistics" 
+             Title="" 
              x:Name="pageContent">
 
     <Grid>
-        <Image Source="backgraound.jpg"
+        <Image Source="background.jpg"
                Aspect="AspectFill"
                Opacity="0.5"
                InputTransparent="True" />
@@ -14,56 +14,77 @@
         <ScrollView>
             <VerticalStackLayout Padding="20" Spacing="15">
 
-                <Grid>
-                    <Label Text="Farm Statistics"
-                           FontSize="40"
-                           TextColor="SkyBlue"
-                           FontAttributes="Bold"
-                           FontFamily="Comic Sans MS"
-                           HorizontalOptions="Center"
-                           VerticalOptions="End" />
-                    <Label Text="Farm Statistics"
-                           FontSize="40"
-                           TextColor="#21454C"
-                           FontAttributes="Bold"
-                           FontFamily="Comic Sans MS"
-                           HorizontalOptions="Center"
-                           VerticalOptions="End"
-                           TranslationX="2"
-                           TranslationY="2" />
+                <Grid ColumnDefinitions="50,*">
+                    <Button  
+                        Text="←"
+                        FontSize="30"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Start"
+                        Clicked="OnBackButtonClicked"
+                        BackgroundColor="Transparent"
+                        TextColor="white"/>
+                    <Label 
+                        Grid.Column="1" 
+                        FontSize="50" 
+                        TextColor="#21454C" 
+                        Text="Farm Statistics" 
+                        FontAttributes="Bold"  
+                        FontFamily="Comic Sans MS"
+                        HorizontalOptions="Center"  
+                        VerticalOptions="End"
+                        TranslationX="2"
+                        TranslationY="2"/>
+                    <Label 
+                        Grid.Column="1" 
+                        FontSize="50" 
+                        TextColor="SkyBlue" 
+                        Text="Farm Statistics" 
+                        FontAttributes="Bold"  
+                        FontFamily="Comic Sans MS" 
+                        HorizontalOptions="Center"  
+                        VerticalOptions="End"/>
                 </Grid>
 
-               
-                <Frame BackgroundColor="#0E3B4D" CornerRadius="10" Padding="15">
+
+                <Border BackgroundColor="#0E3B4D" Padding="15">
                     <Label Text="30 days govt tax: $1247{0}"
                            TextColor="White"
                            FontSize="18" />
-                    <Label Text="Farm daily profit: $1041.9"
+                </Border>
+                <Border BackgroundColor="#0E3B4D" Padding="15">
+                        <Label Text="Farm daily profit: $1041.9"
                            TextColor="White"
                            FontSize="18" />
+                </Border>
+                <Border BackgroundColor="#0E3B4D" Padding="15">
                     <Label Text="Average weight of all livestocks: 188.9 kg"
                            TextColor="White"
                            FontSize="18" />
-                </Frame>
+                </Border>
 
                 
-                <Frame BackgroundColor="#0E3B4D" CornerRadius="10" Padding="15">
+                <Border BackgroundColor="#0E3B4D" Padding="15">
                     <Label Text="Based on current livestock data:"
                            TextColor="SkyBlue"
                            FontSize="18"
                            FontAttributes="Bold" />
-
+                </Border>
+                <Border BackgroundColor="#0E3B4D" Padding="15">
                     <Label Text="On average, a single cow makes daily profit: $149.5"
                            TextColor="White"
                            FontSize="18" />
-                    <Label Text="On average, a single sheep makes daily profit: $49"
+                </Border>
+                <Border BackgroundColor="#0E3B4D" Padding="15">
+                <Label Text="On average, a single sheep makes daily profit: $49"
                            TextColor="White"
                            FontSize="18" />
+                </Border>
+                <Border BackgroundColor="#0E3B4D" Padding="15">
                     <Label Text="Therefore, cows are more profitable than sheep."
                            TextColor="LightGreen"
                            FontSize="18"
                            FontAttributes="Italic" />
-                </Frame>
+                </Border>
 
                 
                 <Grid>
@@ -88,7 +109,6 @@
                 <Entry x:Name="quantityEntry" Placeholder="e.g., 15" Keyboard="Numeric"/>
 
                 <Button Text="Estimate Profit"
-                        Clicked="OnEstimateClicked"
                         BackgroundColor="SkyBlue"
                         TextColor="#0E3B4D"
                         FontAttributes="Bold"
