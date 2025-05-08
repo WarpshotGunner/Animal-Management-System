@@ -9,38 +9,12 @@
         <HorizontalStackLayout HorizontalOptions="Center">
             <Label FontSize="Header" TextColor="SkyBlue" Text="Livestock Managment System"/>
         </HorizontalStackLayout>
-        <Border Grid.Row="1" Margin="40, 40" StrokeShape="RoundRectangle 10">
-            <CollectionView ItemsSource="{Binding Animals}" ItemsUpdatingScrollMode="KeepLastItemInView" SelectionMode="Single">
-                <CollectionView.Header>
-                    <Grid BackgroundColor="LightBlue" ColumnDefinitions="*,*,*,*,*,*" Padding="10,0,0,0">
-                        <Label Grid.Column="0" TextColor="Black" Text="ID"/>
-                        <Label Grid.Column="1" TextColor="Black" Text="Cost"/>
-                        <Label Grid.Column="2" TextColor="Black" Text="Weight"/>
-                        <Label Grid.Column="3" TextColor="Black" Text="Colour"/>
-                        <Label Grid.Column="4" TextColor="Black" Text="Milk"/>
-                        <Label Grid.Column="5" TextColor="Black" Text="Wool"/>
-                    </Grid>
-                </CollectionView.Header>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="local:Animal">
-                        <Border BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" Padding="10,0,0,0">
-                            <Grid ColumnDefinitions="*,*,*,*,*,*">
-                                <Label Grid.Column="0" Text="{Binding Id}"/>
-                                <Label Grid.Column="1" Text="{Binding Cost}"/>
-                                <Label Grid.Column="2" Text="{Binding Weight}"/>
-                                <Label Grid.Column="3" Text="{Binding Colour}"/>
-                                <Label Grid.Column="4" x:DataType="local:Cow" Text="{Binding Milk}"/>
-                                <Label Grid.Column="5" x:DataType="local:Sheep" Text="{Binding Wool}"/>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-            </CollectionView>
-        </Border>
-        <Grid ColumnDefinitions="*,*,*" Grid.Row="2">
-            <Button Grid.Column="0" Text="Query" Margin="40,0,40,0" Clicked="QueryOnClick"/>
-            <Button Grid.Column="1" Text="Insert/Update/Delete" Margin="40,0,40,0"/>
-            <Button Grid.Column="2" Text="Stats" Margin="40,0,40,0"/>
+        <Image Source="mainimage.png" Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Margin="0, 20, 0, 20"/>
+        <Grid ColumnDefinitions="*,*,*,*" Grid.Row="2">
+            <Button Grid.Column="0" Text="View" Margin="40,0,40,0" Clicked="ViewOnClick"/>
+            <Button Grid.Column="1" Text="Query" Margin="40,0,40,0" Clicked="QueryOnClick"/>
+            <Button Grid.Column="2" Text="Insert/Update/Delete" Margin="40,0,40,0"/>
+            <Button Grid.Column="3" Text="Stats" Margin="40,0,40,0"/>
         </Grid>
     </Grid>
 </ContentPage>

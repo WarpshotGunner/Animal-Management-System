@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Livestock_Management_System.Pages.ViewPage"
+             xmlns:local="clr-namespace:Livestock_Management_System"
+             Title=""
+             x:DataType="local:MainViewModel">
+    <Grid RowDefinitions="60, *, 20">
+        <Grid ColumnDefinitions="50,*">
+            <Button  
+                Text="←"
+                FontSize="30"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Clicked="OnBackButtonClicked"
+                BackgroundColor="Transparent"
+                TextColor="white"/>
+            <Label Grid.Column="1" HorizontalOptions="Center" FontSize="Header" TextColor="SkyBlue" Text="View Livestock"/>
+        </Grid>
+        <Border Grid.Row="1" Margin="40, 40" StrokeShape="RoundRectangle 10">
+            <CollectionView ItemsSource="{Binding Animals}" ItemsUpdatingScrollMode="KeepLastItemInView" SelectionMode="Single">
+                <CollectionView.Header>
+                    <Grid BackgroundColor="LightBlue" ColumnDefinitions="*,*,*,*,*,*" Padding="10,0,0,0">
+                        <Label Grid.Column="0" TextColor="Black" Text="ID"/>
+                        <Label Grid.Column="1" TextColor="Black" Text="Cost"/>
+                        <Label Grid.Column="2" TextColor="Black" Text="Weight"/>
+                        <Label Grid.Column="3" TextColor="Black" Text="Colour"/>
+                        <Label Grid.Column="4" TextColor="Black" Text="Milk"/>
+                        <Label Grid.Column="5" TextColor="Black" Text="Wool"/>
+                    </Grid>
+                </CollectionView.Header>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Animal">
+                        <Border BackgroundColor="Transparent" StrokeShape="RoundRectangle 10" Padding="10,0,0,0">
+                            <Grid ColumnDefinitions="*,*,*,*,*,*">
+                                <Label Grid.Column="0" Text="{Binding Id}"/>
+                                <Label Grid.Column="1" Text="{Binding Cost}"/>
+                                <Label Grid.Column="2" Text="{Binding Weight}"/>
+                                <Label Grid.Column="3" Text="{Binding Colour}"/>
+                                <Label Grid.Column="4" x:DataType="local:Cow" Text="{Binding Milk}"/>
+                                <Label Grid.Column="5" x:DataType="local:Sheep" Text="{Binding Wool}"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Border>
+    </Grid>
+</ContentPage>

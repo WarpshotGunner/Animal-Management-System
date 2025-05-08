@@ -10,7 +10,12 @@ public partial class HomePage : ContentPage
         this.vm = vm;
     }
 
-	private async void QueryOnClick(object sender, EventArgs e)
+    private async void ViewOnClick(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("///ViewPage");
+    }
+
+    private async void QueryOnClick(object sender, EventArgs e)
 	{
         await Shell.Current.GoToAsync("///QueryPage");
     }
