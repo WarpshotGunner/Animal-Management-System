@@ -10,7 +10,8 @@
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate pages:HomePage}"/>
+        ContentTemplate="{DataTemplate pages:HomePage}"
+        Route="HomePage"/>
     <ShellContent
         Title="Queries"
         ContentTemplate="{DataTemplate pages:QueryPage}"

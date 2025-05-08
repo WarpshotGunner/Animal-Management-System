@@ -12,6 +12,6 @@ public partial class HomePage : ContentPage
 
 	private async void QueryOnClick(object sender, EventArgs e)
 	{
-        await Shell.Current.GoToAsync("///QueryPage");
+        await Shell.Current.GoToAsync("///QueryPage"); 
     }
 }

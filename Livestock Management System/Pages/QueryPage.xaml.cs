@@ -92,9 +92,10 @@ namespace Livestock_Management_System.Pages
             resultLabel.Text = "";
         }
 
-        private void OnBackButtonClicked(object sender, EventArgs e)
+        private async void OnBackButtonClicked(object sender, EventArgs e)
         {
-
+            await Shell.Current.GoToAsync("///HomePage");
         }
+
     }
 }
