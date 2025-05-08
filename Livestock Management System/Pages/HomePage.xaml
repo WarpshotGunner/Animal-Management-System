@@ -5,16 +5,36 @@
              xmlns:local="clr-namespace:Livestock_Management_System"
              Title=""
              x:DataType="local:MainViewModel">
-    <Grid RowDefinitions="60, *, 50,20">
-        <HorizontalStackLayout HorizontalOptions="Center">
-            <Label FontSize="Header" TextColor="SkyBlue" Text="Livestock Managment System"/>
-        </HorizontalStackLayout>
-        <Image Source="mainimage.png" Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Margin="0, 20, 0, 20"/>
+   <Grid>
+        <Image Source="backgraound.jpg"
+               Aspect="AspectFill"
+               Opacity="0.5"/>
+ 
+    <Grid RowDefinitions="90, *, 50,20,5">
+            <Grid Grid.Row="0">
+                <Label FontSize="50" TextColor="#21454C" Text="Livestock managment system" FontAttributes="Bold"  FontFamily="Comic Sans MS" HorizontalOptions="Center"  VerticalOptions="End"
+                TranslationX="2"
+                TranslationY="2"/>
+                <Label FontSize="50" TextColor="SkyBlue" Text="Livestock managment system" FontAttributes="Bold"  FontFamily="Comic Sans MS" HorizontalOptions="Center"  VerticalOptions="End"/>
+               
+            </Grid>
+       
+        
+        
+        
+        <Image Source="mainimage.png" Grid.Row="1" HorizontalOptions="Center" VerticalOptions="Center" Margin="0, 20, 0, 20" 
+                WidthRequest="400"
+                HeightRequest="400"
+               Opacity="0.8" InputTransparent="True"/>
+        
+        
+        
         <Grid ColumnDefinitions="*,*,*,*" Grid.Row="2">
-            <Button Grid.Column="0" Text="View" Margin="40,0,40,0" Clicked="ViewOnClick"/>
-            <Button Grid.Column="1" Text="Query" Margin="40,0,40,0" Clicked="QueryOnClick"/>
-            <Button Grid.Column="2" Text="Insert/Update/Delete" Margin="40,0,40,0"/>
-            <Button Grid.Column="3" Text="Stats" Margin="40,0,40,0"/>
+                <Button BackgroundColor="SkyBlue" Grid.Column="0"  TextColor="#0E3B4D" Text="View"  Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="ViewOnClick" />
+                <Button BackgroundColor="SkyBlue" Grid.Column="1"  TextColor="#0E3B4D" Text="Query" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="QueryOnClick" />
+                <Button BackgroundColor="SkyBlue" Grid.Column="2"  TextColor="#0E3B4D" Text="Tweak" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" />
+                <Button BackgroundColor="SkyBlue" Grid.Column="3"  TextColor="#0E3B4D" Text="Stats" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" />
         </Grid>
+    </Grid>
     </Grid>
 </ContentPage>
