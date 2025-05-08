@@ -3,51 +3,66 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.QueryPage"
              Title="">
-    <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="20">
-            <Label Text="Query Livestock Data"
-                   FontSize="24"
-                   HorizontalOptions="Center"
-                   FontAttributes="Bold"/>
-            <Label Text="Select Livestock Type"/>
-            <Picker x:Name="livestockPicker">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>All</x:String>
-                        <x:String>Cow</x:String>
-                        <x:String>Sheep</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-                <Picker.SelectedIndex>0</Picker.SelectedIndex>
-            </Picker>
-            <Label Text="Select Colour"/>
-            <Picker x:Name="colorPicker">
-                <Picker.ItemsSource>
-                    <x:Array Type="{x:Type x:String}">
-                        <x:String>All</x:String>
-                        <x:String>Black</x:String>
-                        <x:String>Red</x:String>
-                        <x:String>White</x:String>
-                    </x:Array>
-                </Picker.ItemsSource>
-                <Picker.SelectedIndex>0</Picker.SelectedIndex>
-            </Picker>
-            <Button Text="Run Query"
-                    Clicked="OnRunQueryClicked"
-                    BackgroundColor="#0077cc"
-                    TextColor="White"
-                    CornerRadius="10"/>
-            <Button Text="Clear"
-         Clicked="OnClearClicked"
-         BackgroundColor="#0077cc"
-         TextColor="White"
-         CornerRadius="10"/>
-            <Label x:Name="resultLabel"
-                   Text=""
-                   TextColor="Grey"
-                   FontSize="16"
-                   Margin="0,20,0,0"
-                   LineBreakMode="WordWrap"/>
-        </VerticalStackLayout>
-    </ScrollView>
+
+    <Grid>
+        <!-- Back Button -->
+        <Button Text="←"
+                FontSize="30"
+                Padding="25"
+                HorizontalOptions="Start"
+                VerticalOptions="Start"
+                Clicked="OnBackButtonClicked"
+                BackgroundColor="Transparent"
+                TextColor="white"/>
+
+        <!-- Main Content -->
+        <ScrollView Margin="0,40,0,0">
+            <!-- Push down to make space for the back button -->
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <Label Text="Query Livestock Data"
+                       FontSize="24"
+                       HorizontalOptions="Center"
+                       FontAttributes="Bold"/>
+                <Label Text="Select Livestock Type"/>
+                <Picker x:Name="livestockPicker">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>All</x:String>
+                            <x:String>Cow</x:String>
+                            <x:String>Sheep</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                </Picker>
+                <Label Text="Select Colour"/>
+                <Picker x:Name="colorPicker">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>All</x:String>
+                            <x:String>Black</x:String>
+                            <x:String>Red</x:String>
+                            <x:String>White</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                </Picker>
+                <Button Text="Run Query"
+                        Clicked="OnRunQueryClicked"
+                        BackgroundColor="#0077cc"
+                        TextColor="White"
+                        CornerRadius="10"/>
+                <Button Text="Clear"
+                        Clicked="OnClearClicked"
+                        BackgroundColor="#0077cc"
+                        TextColor="White"
+                        CornerRadius="10"/>
+                <Label x:Name="resultLabel"
+                       Text=""
+                       TextColor="Grey"
+                       FontSize="16"
+                       Margin="0,20,0,0"
+                       LineBreakMode="WordWrap"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

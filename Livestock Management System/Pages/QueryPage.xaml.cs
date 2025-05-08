@@ -15,8 +15,7 @@ namespace Livestock_Management_System.Pages
 
         private void OnRunQueryClicked(object sender, EventArgs e)
         {
-            try
-            {
+           
                 if (!File.Exists(dbPath))
                 {
                     resultLabel.Text = "Database file not found. Please restart the application.";
@@ -84,16 +83,18 @@ namespace Livestock_Management_System.Pages
                 sb.AppendLine($"- Total Wool: {totalWool:F1} kg");
 
                 resultLabel.Text = sb.ToString();
-            }
-            catch (Exception ex)
-            {
-                resultLabel.Text = $"Error: {ex.Message}";
-            }
         }
+            
+        
 
         private void OnClearClicked(object sender, EventArgs e)
         {
             resultLabel.Text = "";
+        }
+
+        private void OnBackButtonClicked(object sender, EventArgs e)
+        {
+
         }
     }
 }
