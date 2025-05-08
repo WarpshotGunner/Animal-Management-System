@@ -2,69 +2,108 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.QueryPage"
-             Title="">
+             Title=""
+             x:Name="pageContent">
 
     <Grid>
+        
         <Image Source="backgraound.jpg"
                Aspect="AspectFill"
-               Opacity="0.5"/>
-
-        <Button Text="←"
-                FontSize="30"
-                HorizontalOptions="Start"
-                VerticalOptions="Start"
-                Clicked="OnBackButtonClicked"
-                BackgroundColor="Transparent"
-                TextColor="white"/>
-
+               Opacity="0.5"
+               />
        
-        <ScrollView Margin="0,40,0,0">
+        <Grid>
+          
+            <Button Text="←"
+                    FontSize="30"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Start"
+                    Clicked="OnBackButtonClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="white"
+                    />
+
            
-            <VerticalStackLayout Padding="20" Spacing="20">
-                <Label Text="Query Livestock Data"
-                       FontSize="24"
-                       HorizontalOptions="Center"
-                       FontAttributes="Bold"/>
-                <Label Text="Select Livestock Type"/>
-                <Picker x:Name="livestockPicker">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>All</x:String>
-                            <x:String>Cow</x:String>
-                            <x:String>Sheep</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
-                </Picker>
-                <Label Text="Select Colour"/>
-                <Picker x:Name="colorPicker">
-                    <Picker.ItemsSource>
-                        <x:Array Type="{x:Type x:String}">
-                            <x:String>All</x:String>
-                            <x:String>Black</x:String>
-                            <x:String>Red</x:String>
-                            <x:String>White</x:String>
-                        </x:Array>
-                    </Picker.ItemsSource>
-                    <Picker.SelectedIndex>0</Picker.SelectedIndex>
-                </Picker>
-                <Button Text="Run Query"
-                        Clicked="OnRunQueryClicked"
-                        BackgroundColor="#0077cc"
-                        TextColor="White"
-                        CornerRadius="10"/>
-                <Button Text="Clear"
-                        Clicked="OnClearClicked"
-                        BackgroundColor="#0077cc"
-                        TextColor="White"
-                        CornerRadius="10"/>
-                <Label x:Name="resultLabel"
-                       Text=""
-                       TextColor="Grey"
-                       FontSize="16"
-                       Margin="0,20,0,0"
-                       LineBreakMode="WordWrap"/>
-            </VerticalStackLayout>
-        </ScrollView>
+            <ScrollView Margin="0,0,0,0">
+               
+                <VerticalStackLayout Padding="20" Spacing="15">
+
+                   
+                    <Grid>
+                        <Label Text="Query Livestock Data"
+                               FontSize="50"
+                               TextColor="#21454C"
+                               FontAttributes="Bold"
+                               FontFamily="Comic Sans MS"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               TranslationX="2"
+                               TranslationY="2"/>
+                        <Label Text="Query Livestock Data"
+                               FontSize="50"
+                               TextColor="SkyBlue"
+                               FontAttributes="Bold"
+                               FontFamily="Comic Sans MS"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"/>
+                    </Grid>
+
+                    <Label Text="Select Livestock Type" TextColor="White" FontSize="18"/>
+                    <Picker x:Name="livestockPicker" Title="Choose Livestock">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>All</x:String>
+                                <x:String>Cow</x:String>
+                                <x:String>Sheep</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                        <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                    </Picker>
+
+                  
+                    <Label Text="Select Colour" TextColor="White" FontSize="18"/>
+                    <Picker x:Name="colorPicker" Title="Choose Colour">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>All</x:String>
+                                <x:String>Black</x:String>
+                                <x:String>Red</x:String>
+                                <x:String>White</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                        <Picker.SelectedIndex>0</Picker.SelectedIndex>
+                    </Picker>
+
+             
+                    <Button Text="Run Query"
+                            BackgroundColor="SkyBlue"
+                            TextColor="#0E3B4D"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Opacity="0.85"
+                            FontFamily="Roboto"
+                            CornerRadius="10"
+                            Clicked="OnRunQueryClicked"/>
+
+                    <Button Text="Clear"
+                            BackgroundColor="SkyBlue"
+                            TextColor="#0E3B4D"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            Opacity="0.85"
+                            FontFamily="Roboto"
+                            CornerRadius="10"
+                            Clicked="OnClearClicked"/>
+
+                  
+                    <Label x:Name="resultLabel"
+                           Text=""
+                           TextColor="White"
+                           FontSize="16"
+                           Margin="0,20,0,0"
+                           LineBreakMode="WordWrap"/>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
     </Grid>
 </ContentPage>

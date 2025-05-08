@@ -87,8 +87,10 @@ public partial class QueryPage : ContentPage
 
     private async void OnBackButtonClicked(object sender, EventArgs e)
     {
-        await this.FadeTo(0, 200);
+        await pageContent.FadeTo(0, 200); // Fade out
+        await Task.Delay(50);
         await Shell.Current.GoToAsync("///HomePage");
+        pageContent.Opacity = 1;
     }
 
 }

@@ -4,7 +4,8 @@
              x:Class="Livestock_Management_System.Pages.ViewPage"
              xmlns:local="clr-namespace:Livestock_Management_System"
              Title=""
-             x:DataType="local:MainViewModel">
+             x:DataType="local:MainViewModel"
+             x:Name="pageContent">
     <Grid>
         <Image Source="backgraound.jpg"
        Aspect="AspectFill"

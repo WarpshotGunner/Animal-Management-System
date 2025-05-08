@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Livestock_Management_System.Pages.StatisticsPage"
+             Title="Statistics" 
+             x:Name="pageContent">
+
+    <Grid>
+        <Image Source="backgraound.jpg"
+               Aspect="AspectFill"
+               Opacity="0.5"
+               InputTransparent="True" />
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="15">
+
+                <Grid>
+                    <Label Text="Farm Statistics"
+                           FontSize="40"
+                           TextColor="SkyBlue"
+                           FontAttributes="Bold"
+                           FontFamily="Comic Sans MS"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End" />
+                    <Label Text="Farm Statistics"
+                           FontSize="40"
+                           TextColor="#21454C"
+                           FontAttributes="Bold"
+                           FontFamily="Comic Sans MS"
+                           HorizontalOptions="Center"
+                           VerticalOptions="End"
+                           TranslationX="2"
+                           TranslationY="2" />
+                </Grid>
+
+               
+                <Frame BackgroundColor="#0E3B4D" CornerRadius="10" Padding="15">
+                    <Label Text="30 days govt tax: $1247{0}"
+                           TextColor="White"
+                           FontSize="18" />
+                    <Label Text="Farm daily profit: $1041.9"
+                           TextColor="White"
+                           FontSize="18" />
+                    <Label Text="Average weight of all livestocks: 188.9 kg"
+                           TextColor="White"
+                           FontSize="18" />
+                </Frame>
+
+                
+                <Frame BackgroundColor="#0E3B4D" CornerRadius="10" Padding="15">
+                    <Label Text="Based on current livestock data:"
+                           TextColor="SkyBlue"
+                           FontSize="18"
+                           FontAttributes="Bold" />
+
+                    <Label Text="On average, a single cow makes daily profit: $149.5"
+                           TextColor="White"
+                           FontSize="18" />
+                    <Label Text="On average, a single sheep makes daily profit: $49"
+                           TextColor="White"
+                           FontSize="18" />
+                    <Label Text="Therefore, cows are more profitable than sheep."
+                           TextColor="LightGreen"
+                           FontSize="18"
+                           FontAttributes="Italic" />
+                </Frame>
+
+                
+                <Grid>
+                    <Label Text="==Profit Forecast for Future Investment=="
+                           TextColor="SkyBlue"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                </Grid>
+
+                <Label Text="Select Livestock Type" TextColor="White"/>
+                <Picker x:Name="forecastPicker" Title="Cow or Sheep">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Cow</x:String>
+                            <x:String>Sheep</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Text="Enter Quantity" TextColor="White"/>
+                <Entry x:Name="quantityEntry" Placeholder="e.g., 15" Keyboard="Numeric"/>
+
+                <Button Text="Estimate Profit"
+                        Clicked="OnEstimateClicked"
+                        BackgroundColor="SkyBlue"
+                        TextColor="#0E3B4D"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        CornerRadius="10" />
+
+                <Label x:Name="forecastResultLabel"
+                       Text=""
+                       FontSize="18"
+                       TextColor="LightGreen"
+                       Margin="0,10,0,0"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
