@@ -8,7 +8,6 @@
         <!-- Back Button -->
         <Button Text="←"
                 FontSize="30"
-                Padding="25"
                 HorizontalOptions="Start"
                 VerticalOptions="Start"
                 Clicked="OnBackButtonClicked"
