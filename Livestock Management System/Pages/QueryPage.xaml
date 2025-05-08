@@ -41,7 +41,7 @@
         <Button Text="Run Query"
                     BackgroundColor="#D0B0FF"
                     TextColor="Black"
-                    Clicked="OnQueryClicked"/>
+                  />
 
         <ScrollView>
             <Label x:Name="ResultLabel"
