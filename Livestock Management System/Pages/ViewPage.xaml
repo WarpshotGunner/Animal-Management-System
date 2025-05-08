@@ -5,6 +5,11 @@
              xmlns:local="clr-namespace:Livestock_Management_System"
              Title=""
              x:DataType="local:MainViewModel">
+    <Grid>
+        <Image Source="backgraound.jpg"
+       Aspect="AspectFill"
+       Opacity="0.5"/>
+    
     <Grid RowDefinitions="60, *, 20">
         <Grid ColumnDefinitions="50,*">
             <Button  
@@ -49,5 +54,6 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
         </Border>
+    </Grid>
     </Grid>
 </ContentPage>

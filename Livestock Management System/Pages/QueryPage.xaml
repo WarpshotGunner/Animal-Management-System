@@ -5,7 +5,10 @@
              Title="">
 
     <Grid>
-       
+        <Image Source="backgraound.jpg"
+               Aspect="AspectFill"
+               Opacity="0.5"/>
+
         <Button Text="←"
                 FontSize="30"
                 HorizontalOptions="Start"
