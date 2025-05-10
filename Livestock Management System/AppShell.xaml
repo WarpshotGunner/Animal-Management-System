@@ -21,6 +21,10 @@
         ContentTemplate="{DataTemplate pages:QueryPage}"
         Route="QueryPage"/>
     <ShellContent
+    Title="Tweaks"
+    ContentTemplate="{DataTemplate pages:TweakPage}"
+    Route="TweakPage"/>
+    <ShellContent
      Title="Statistics"
      ContentTemplate="{DataTemplate pages:StatisticsPage}"
      Route="StatisticsPage"/>

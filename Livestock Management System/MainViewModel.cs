@@ -1,4 +1,6 @@
-﻿namespace Livestock_Management_System;
+﻿using static Microsoft.Maui.Controls.Device;
+
+namespace Livestock_Management_System;
 
 public class MainViewModel
 {
@@ -12,4 +14,16 @@ public class MainViewModel
         _database.ReadItems().ForEach(x => Animals.Add(x));
     }
     /* Sorting methods */
+    public List<Animal> QueryByAnimalType(string type)
+    {
+        List<Animal> results = [.. Animals.Where(x => x.GetType().Name.Equals(type))];
+        return results;
+    }
+
+    public Animal QueryById(int id)
+    {
+        List<Animal> find = [.. Animals.Where(x => x.Id == id)];
+        Animal target = find.FirstOrDefault();
+        return target;
+    }
 }

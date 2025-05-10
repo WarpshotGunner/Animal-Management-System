@@ -1,0 +1,200 @@
+namespace Livestock_Management_System.Pages;
+
+public partial class TweakPage : ContentPage
+{
+    private readonly MainViewModel vm;
+    public TweakPage(MainViewModel vm)
+	{
+        InitializeComponent();
+        BindingContext = vm;
+        this.vm = vm;
+    }
+
+    private async void OnBackButtonClicked(object sender, EventArgs e)
+    {
+        await pageContent.FadeTo(0, 200); // Fade out
+        await Task.Delay(50);
+        await Shell.Current.GoToAsync("///HomePage");
+        pageContent.Opacity = 1;
+    }
+
+    private void OnSelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        var current = e.CurrentSelection.FirstOrDefault() as Animal;
+        if (current != null)
+        {
+            IdLabel.Text = current.Id.ToString();
+            IdLabel.TextColor = Colors.White;
+            AnimalColourPicker.SelectedItem = current.Colour;
+            CostEntry.Text = current.Cost.ToString();
+            WeightEntry.Text = current.Weight.ToString();
+
+            if (current is Cow cow)
+            {
+                AnimalTypePicker.SelectedIndex = 0;
+                MilkEntry.Text = cow.Milk.ToString();
+                WoolEntry.Text = string.Empty;
+            }
+            else if (current is Sheep sheep)
+            {
+                AnimalTypePicker.SelectedIndex = 1;
+                WoolEntry.Text = sheep.Wool.ToString();
+                MilkEntry.Text = string.Empty;
+            }
+        }
+    }
+
+    private void OnClearClicked(object sender, EventArgs e)
+    {
+        IdLabel.Text = "(Autofills)";
+        IdLabel.TextColor = Colors.Grey;
+        AnimalTypePicker.SelectedIndex = -1;
+        CostEntry.Text = string.Empty;
+        WeightEntry.Text = string.Empty;
+        AnimalColourPicker.SelectedIndex = -1;
+        MilkEntry.Text = string.Empty;
+        WoolEntry.Text = string.Empty;
+    }
+
+    private void OnInsertClicked(object sender, EventArgs e)
+    {
+        int added = 0;
+        int newId = 0;
+        if (AnimalTypePicker.SelectedIndex == 0)
+        {
+            if (vm.QueryByAnimalType("Cow").Count > 0)
+            {
+                int prevID = vm.QueryByAnimalType("Cow").LastOrDefault().Id;
+                Cow a = new()
+                {
+                    Id = prevID + 1,
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Milk = double.Parse(MilkEntry.Text)
+                };
+                added += this.vm._database.InsertItem(a);
+                if (added > 0)
+                {
+                    this.vm.Animals.Add(a);
+                    newId = a.Id;
+                }
+            }
+            else
+            {
+                Cow a = new()
+                {
+                    Id = 1,
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Milk = double.Parse(MilkEntry.Text)
+                };
+                added += this.vm._database.InsertItem(a);
+                if (added > 0)
+                {
+                    this.vm.Animals.Add(a);
+                    newId = a.Id;
+                }
+            }
+        }
+        else if (AnimalTypePicker.SelectedIndex == 1)
+        {
+            if (vm.QueryByAnimalType("Sheep").Count > 0)
+            {
+                int prevID = vm.QueryByAnimalType("Sheep").LastOrDefault().Id;
+                Sheep a = new()
+                {
+                    Id = prevID + 1,
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Wool = double.Parse(WoolEntry.Text)
+                };
+                added += this.vm._database.InsertItem(a);
+                if (added > 0)
+                {
+                    this.vm.Animals.Add(a);
+                    newId = a.Id;
+                }
+            }
+            else
+            {
+                Sheep a = new()
+                {
+                    Id = 50001,
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Wool = double.Parse(WoolEntry.Text)
+                };
+                added += this.vm._database.InsertItem(a);
+                if (added > 0)
+                {
+                    this.vm.Animals.Add(a);
+                    newId = a.Id;
+                }
+            }
+        }
+        if (added > 0)
+        {
+            DisplayAlert($"Added object", $"{AnimalTypePicker.SelectedItem} with ID: {newId} added", "OK");
+        }
+        else
+        {
+            DisplayAlert("Error", "Failed to add object, check fields", "OK");
+        }
+    }
+
+    private void OnUpdateClicked(object sender, EventArgs e)
+    {
+        int updated = 0;
+        int newId = 0;
+        if (AnimalTypePicker.SelectedIndex == 0)
+        {
+            Cow a = new()
+            {
+                Id = int.Parse(IdLabel.Text),
+                Cost = double.Parse(CostEntry.Text),
+                Weight = double.Parse(WeightEntry.Text),
+                Colour = AnimalColourPicker.SelectedItem.ToString(),
+                Milk = double.Parse(MilkEntry.Text)
+            };
+            updated += this.vm._database.UpdateItem(a);
+             if (updated > 0)
+             {
+                Animal Old = vm.QueryById(a.Id);
+                this.vm.Animals.Remove(Old);
+                this.vm.Animals.Add(a);
+                newId = a.Id;
+            }
+        }
+        else if (AnimalTypePicker.SelectedIndex == 1)
+        {
+            Sheep a = new()
+            {
+                Id = int.Parse(IdLabel.Text),
+                Cost = double.Parse(CostEntry.Text),
+                Weight = double.Parse(WeightEntry.Text),
+                Colour = AnimalColourPicker.SelectedItem.ToString(),
+                Wool = double.Parse(WoolEntry.Text)
+            };
+            updated += this.vm._database.UpdateItem(a);
+            if (updated > 0)
+            {
+                Animal Old = vm.QueryById(a.Id);
+                this.vm.Animals.Remove(Old);
+                this.vm.Animals.Add(a);
+                newId = a.Id;
+            }
+        }
+        if (updated > 0)
+        {
+            DisplayAlert($"Updated object", $"{AnimalTypePicker.SelectedItem} with ID: {newId} updated", "OK");
+        }
+        else
+        {
+            DisplayAlert("Error", "Failed to update object, check fields", "OK");
+        }
+    }
+}

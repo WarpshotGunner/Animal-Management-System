@@ -25,8 +25,15 @@ public partial class HomePage : ContentPage
         await Shell.Current.GoToAsync("///QueryPage");
         pageContent.Opacity = 1;
     }
+    private async void TweakOnClick(object sender, EventArgs e)
+    {
+        await pageContent.FadeTo(0, 200);
+        await Task.Delay(50);
+        await Shell.Current.GoToAsync("///TweakPage");
+        pageContent.Opacity = 1;
+    }
 
-    private async void statisticsonclick(object sender, EventArgs e)
+    private async void StatsOnClick(object sender, EventArgs e)
     {
         await pageContent.FadeTo(0, 200);
         await Task.Delay(50);

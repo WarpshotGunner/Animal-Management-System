@@ -2,6 +2,7 @@
 
 public class Animal
 {
+    [PrimaryKey]
     public int Id { get; set; }
     public double Cost { get; set; }
     public double Weight { get; set; }

@@ -33,8 +33,8 @@
         <Grid ColumnDefinitions="*,*,*,*" Grid.Row="2">
                 <Button BackgroundColor="SkyBlue" Grid.Column="0"  TextColor="#0E3B4D" Text="View"  Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="ViewOnClick" />
                 <Button BackgroundColor="SkyBlue" Grid.Column="1"  TextColor="#0E3B4D" Text="Query" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="QueryOnClick" />
-                <Button BackgroundColor="SkyBlue" Grid.Column="2"  TextColor="#0E3B4D" Text="Tweak" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" />
-                <Button BackgroundColor="SkyBlue" Grid.Column="3"  TextColor="#0E3B4D" Text="Stats" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="statisticsonclick"/>
+                <Button BackgroundColor="SkyBlue" Grid.Column="2"  TextColor="#0E3B4D" Text="Tweak" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="TweakOnClick"/>
+                <Button BackgroundColor="SkyBlue" Grid.Column="3"  TextColor="#0E3B4D" Text="Stats" Margin="50,0,50,0" FontAttributes="Bold" Opacity="0.75"  FontSize="20" FontFamily="roboto" Clicked="StatsOnClick"/>
         </Grid>
     </Grid>
     </Grid>
