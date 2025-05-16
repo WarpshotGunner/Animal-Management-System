@@ -2,7 +2,6 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Livestock_Management_System.Pages.StatisticsPage"
-             Title="" 
              x:Name="pageContent">
 
     <Grid>
@@ -45,54 +44,31 @@
                         VerticalOptions="End"/>
                 </Grid>
 
-
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                    <Label Text="30 days govt tax: $1247{0}"
-                           TextColor="White"
-                           FontSize="18" />
+                    <Label x:Name="taxLabel" Text="30 days govt tax: $" TextColor="White" FontSize="18" />
                 </Border>
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                        <Label Text="Farm daily profit: $1041.9"
-                           TextColor="White"
-                           FontSize="18" />
+                    <Label x:Name="profitLabel" Text="Farm daily profit: $" TextColor="White" FontSize="18" />
                 </Border>
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                    <Label Text="Average weight of all livestocks: 188.9 kg"
-                           TextColor="White"
-                           FontSize="18" />
+                    <Label x:Name="weightLabel" Text="Average weight of all livestocks: " TextColor="White" FontSize="18" />
                 </Border>
 
-                
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                    <Label Text="Based on current livestock data:"
-                           TextColor="SkyBlue"
-                           FontSize="18"
-                           FontAttributes="Bold" />
+                    <Label Text="Based on current livestock data:" TextColor="SkyBlue" FontSize="18" FontAttributes="Bold" />
                 </Border>
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                    <Label Text="On average, a single cow makes daily profit: $149.5"
-                           TextColor="White"
-                           FontSize="18" />
+                    <Label x:Name="cowProfitLabel" Text="On average, a single cow makes daily profit: $" TextColor="White" FontSize="18" />
                 </Border>
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                <Label Text="On average, a single sheep makes daily profit: $49"
-                           TextColor="White"
-                           FontSize="18" />
+                    <Label x:Name="sheepProfitLabel" Text="On average, a single sheep makes daily profit: $" TextColor="White" FontSize="18" />
                 </Border>
                 <Border BackgroundColor="#0E3B4D" Padding="15">
-                    <Label Text="Therefore, cows are more profitable than sheep."
-                           TextColor="LightGreen"
-                           FontSize="18"
-                           FontAttributes="Italic" />
+                    <Label x:Name="conclusionLabel" Text="Therefore, cows are more profitable than sheep." TextColor="LightGreen" FontSize="18" FontAttributes="Italic" />
                 </Border>
 
-                
                 <Grid>
-                    <Label Text="==Profit Forecast for Future Investment=="
-                           TextColor="SkyBlue"
-                           FontSize="20"
-                           FontAttributes="Bold"
-                           HorizontalOptions="Center"/>
+                    <Label Text="==Profit Forecast for Future Investment==" TextColor="SkyBlue" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
                 </Grid>
 
                 <Label Text="Select Livestock Type" TextColor="White"/>
@@ -113,7 +89,8 @@
                         TextColor="#0E3B4D"
                         FontAttributes="Bold"
                         FontSize="18"
-                        CornerRadius="10" />
+                        CornerRadius="10"
+                        Clicked="OnClickeEstimateProfit"/>
 
                 <Label x:Name="forecastResultLabel"
                        Text=""
