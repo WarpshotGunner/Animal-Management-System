@@ -46,14 +46,7 @@ public partial class TweakPage : ContentPage
 
     private void OnClearClicked(object sender, EventArgs e)
     {
-        IdLabel.Text = "(Autofills)";
-        IdLabel.TextColor = Colors.Grey;
-        AnimalTypePicker.SelectedIndex = -1;
-        CostEntry.Text = string.Empty;
-        WeightEntry.Text = string.Empty;
-        AnimalColourPicker.SelectedIndex = -1;
-        MilkEntry.Text = string.Empty;
-        WoolEntry.Text = string.Empty;
+        ClearFields();
     }
 
     private void OnInsertClicked(object sender, EventArgs e)
@@ -62,7 +55,7 @@ public partial class TweakPage : ContentPage
         int newId = 0;
         if (AnimalTypePicker.SelectedIndex == 0)
         {
-            if (vm.QueryByAnimalType("Cow").Count > 0)
+            if (vm.QueryByAnimalType("Cow").LastOrDefault() is not null)
             {
                 int prevID = vm.QueryByAnimalType("Cow").LastOrDefault().Id;
                 Cow a = new()
@@ -100,7 +93,7 @@ public partial class TweakPage : ContentPage
         }
         else if (AnimalTypePicker.SelectedIndex == 1)
         {
-            if (vm.QueryByAnimalType("Sheep").Count > 0)
+            if (vm.QueryByAnimalType("Sheep").LastOrDefault() is not null)
             {
                 int prevID = vm.QueryByAnimalType("Sheep").LastOrDefault().Id;
                 Sheep a = new()
@@ -139,6 +132,7 @@ public partial class TweakPage : ContentPage
         if (added > 0)
         {
             DisplayAlert($"Added object", $"{AnimalTypePicker.SelectedItem} with ID: {newId} added", "OK");
+            ClearFields();
         }
         else
         {
@@ -191,10 +185,80 @@ public partial class TweakPage : ContentPage
         if (updated > 0)
         {
             DisplayAlert($"Updated object", $"{AnimalTypePicker.SelectedItem} with ID: {newId} updated", "OK");
+            ClearFields();
         }
         else
         {
             DisplayAlert("Error", "Failed to update object, check fields", "OK");
         }
+    }
+
+    private async void OnDeleteClicked(object sender, EventArgs e)
+    {
+        int deleted = 0;
+        int deleteId = int.Parse(IdLabel.Text);
+        Boolean confirm = await DisplayAlert("Confirm Deletion", $"Are you sure you want to delete the animal with ID: {deleteId}?", "Yes", "No");
+        if (confirm)
+        {
+            if (AnimalTypePicker.SelectedIndex == 0)
+            {
+                Cow a = new()
+                {
+                    Id = int.Parse(IdLabel.Text),
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Milk = double.Parse(MilkEntry.Text)
+                };
+                deleted += this.vm._database.DeleteItem(a);
+                if (deleted > 0)
+                {
+                    Animal Old = vm.QueryById(a.Id);
+                    this.vm.Animals.Remove(Old);
+                }
+            }
+            else if (AnimalTypePicker.SelectedIndex == 1)
+            {
+                Sheep a = new()
+                {
+                    Id = int.Parse(IdLabel.Text),
+                    Cost = double.Parse(CostEntry.Text),
+                    Weight = double.Parse(WeightEntry.Text),
+                    Colour = AnimalColourPicker.SelectedItem.ToString(),
+                    Wool = double.Parse(WoolEntry.Text)
+                };
+                deleted += this.vm._database.DeleteItem(a);
+                if (deleted > 0)
+                {
+                    Animal Old = vm.QueryById(a.Id);
+                    this.vm.Animals.Remove(Old);
+                }
+            }
+            if (deleted > 0)
+            {
+                await DisplayAlert($"Deleted object", $"{AnimalTypePicker.SelectedItem} with ID: {deleteId} deleted", "OK");
+                ClearFields();
+            }
+            else
+            {
+                await DisplayAlert("Error", "Failed to delete object, check fields", "OK");
+            }
+        }
+        else
+        {
+            await DisplayAlert("Deletion Cancelled", "Cancelled deletion of object", "OK");
+        }
+    }
+    // Method for clearing the entry fields
+    private void ClearFields()
+    {
+        IdLabel.Text = "(Autofills)";
+        IdLabel.TextColor = Colors.Grey;
+        AnimalTypePicker.SelectedIndex = -1;
+        CostEntry.Text = string.Empty;
+        WeightEntry.Text = string.Empty;
+        AnimalColourPicker.SelectedIndex = -1;
+        MilkEntry.Text = string.Empty;
+        WoolEntry.Text = string.Empty;
     }
 }
