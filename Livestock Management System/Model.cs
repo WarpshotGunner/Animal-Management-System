@@ -2,7 +2,7 @@
 
 public class Animal
 {
-    [PrimaryKey]
+    [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
     public double Cost { get; set; }
     public double Weight { get; set; }

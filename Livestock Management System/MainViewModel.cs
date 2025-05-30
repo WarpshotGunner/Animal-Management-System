@@ -1,6 +1,4 @@
-﻿using static Microsoft.Maui.Controls.Device;
-
-namespace Livestock_Management_System;
+﻿namespace Livestock_Management_System;
 
 public class MainViewModel
 {
@@ -11,8 +9,45 @@ public class MainViewModel
 
     public MainViewModel()
     {
-        _database.ReadItems().ForEach(x => Animals.Add(x));
+        foreach (var animal in _database.ReadItems())
+        {
+            try
+            {
+                if (IsValidAnimal(animal))
+                {
+                    Animals.Add(animal);
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error loading animal ID={animal?.Id}: {ex.Message}");
+            }
+        }
     }
+    /* validation method */
+    private bool IsValidAnimal(Animal animal)
+    {
+        bool valid = false;
+        if (animal.Id >= 0 && animal.Weight > 0 && animal.Cost >= 0 && animal.Colour == "Red" || animal.Colour == "White" || animal.Colour == "Black")
+        {
+            if (animal is Cow cow)
+            {
+                if (cow.Milk >= 0)
+                {
+                    valid = true;
+                }
+            }
+            if (animal is Sheep sheep)
+            {
+                if (sheep.Wool >= 0)
+                {
+                    valid = true;
+                }
+            }
+        }
+        return valid;
+    }
+
     /* Sorting methods */
     public List<Animal> QueryByAnimalType(string type)
     {
